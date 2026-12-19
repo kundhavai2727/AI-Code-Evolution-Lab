@@ -71,13 +71,15 @@ In `harness/schema.py`, use Python `dataclasses` with explicit types and `to_dic
 - `TaskSpec`: `task_id`, `title`, `target_file`, `public_tests`, `regression_tests`, `timeout_sec`, `max_diff_lines`.
 - `PatchCandidate`: `patch_id`, `task_id`, `parent_id` (optional for lineage), `strategy` (`baseline`, `minimal_fix`, `edge_case_guard`, `refactor_clean`), `unified_diff`.
 - `EvalResult`: `run_id`, `task_id`, `patch_id`, `stage` (`public`, `regression`), `passed`, `exit_code`, `duration_ms`, `failure_category` (optional: `assertion`, `timeout`, `syntax`, `regression`, `none`), `stderr_excerpt`.
-Rule for collaborators: Do not pass raw dicts between modules once `schema.py` is merged.
+
+**Rule for collaborators**: Do not pass raw dicts between modules once `schema.py` is merged.
 
 ### Step 3: Author the Seed Fixture (Minutes 35–55)
 Build `fixtures/task_01_parser/` around a small, deterministic problem (e.g., parsing key-value `query/config` strings with quoted values or escaped delimiters):
 - `code.py`: Intentionally incomplete or buggy implementation (handles simple `a=1&b=2` pairs, mishandles empty values, duplicate keys, or quoted delimiters).
 - `test_public.py`: Basic happy-path assertions that contributors can see upfront.
 - `test_regression.py`: Edge-case assertions that catch regressions and incomplete fixes (the hard gate).
+
 **Rule for collaborators**: Keep fixtures self-contained with zero network calls and deterministic execution order.
 
 ### Step 4: Baseline Sanity Check & Handoff (Minutes 55–60)
