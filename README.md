@@ -42,7 +42,7 @@ By the end of Minute 60, the team must have:
 
 ## 4. Collaborator Instructions
 
-### Step 1: Scaffold the Repository (Minutes 00–15)
+### Step 1: Scaffold the Repository (Minutes 00–15) ![Done](https://shields.io)
 Create the following structure from your working directory:
 
 ```text
